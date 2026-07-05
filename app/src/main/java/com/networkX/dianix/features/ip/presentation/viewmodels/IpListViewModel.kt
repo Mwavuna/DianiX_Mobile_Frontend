@@ -1,6 +1,7 @@
 package com.networkX.dianix.features.ip.presentation.viewmodels
 
 import android.R
+import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.networkX.dianix.core.navigation.UiEffect
@@ -31,6 +32,7 @@ class IpListViewModel @Inject constructor(
 
     init {
         loadIps();
+        Log.d("ips", "init: ")
     }
 
     fun onEvent(event: IpListEvent) {
@@ -52,6 +54,7 @@ class IpListViewModel @Inject constructor(
             runCatching {
                 repository.getAllIps()
             }.onSuccess { ips ->
+                Log.d("ipss", "loadIps: $ips")
                 _uiState.update {
                     it.copy(
                         isLoading = false,
@@ -61,6 +64,8 @@ class IpListViewModel @Inject constructor(
                 }
             }
                 .onFailure { throwable ->
+                    Log.d("ipss", "load Error: $throwable")
+
                     _uiState.update {
                         it.copy(
                             isLoading = false,

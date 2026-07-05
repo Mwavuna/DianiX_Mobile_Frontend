@@ -16,9 +16,9 @@ class IpRepositoryImpl @Inject constructor(
     private val api: IpApi
 ) : IpRepository {
 
-    override suspend fun getAllIps(): List<Ip> =
-        api.getAllIps().map { it.toDomain() }
-
+    override suspend fun getAllIps(): List<Ip> {
+        return api.getAllIps().data.map{it.toDomain()}
+    }
     override suspend fun getIpById(id: String): Ip? =
         api.getIpById(id)?.toDomain()
 

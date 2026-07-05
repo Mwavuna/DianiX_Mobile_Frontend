@@ -1,5 +1,6 @@
 package com.networkX.dianix.features.ip.data.remote
 
+import com.networkX.dianix.core.utils.ApiResponse
 import com.networkX.dianix.features.ip.data.remote.dto.CreateIpDto
 import com.networkX.dianix.features.ip.data.remote.dto.IpDto
 import com.networkX.dianix.features.ip.data.remote.dto.UpdateIpDto
@@ -14,8 +15,7 @@ import retrofit2.http.Query
 interface IpApi {
 
     @GET("ips")
-    suspend fun getAllIps(): List<IpDto>
-
+    suspend fun getAllIps(): ApiResponse<List<IpDto>>
     @GET("ips/{id}")
     suspend fun getIpById(
         @Path("id") id: String
