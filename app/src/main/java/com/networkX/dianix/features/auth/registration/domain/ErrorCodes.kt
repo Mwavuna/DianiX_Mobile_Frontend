@@ -1,0 +1,13 @@
+package com.networkX.dianix.features.auth.registration.domain
+
+enum class RegistrationErrorCode{
+    PASSWORDS_DO_NOT_MATCH,
+    EMAIL_ADDRESS_IS_NULL,
+    EMAIL_ADDRESS_IS_INVALID,
+    PASSWORD_IS_NULL,
+    PASSWORD_REQUIRES_DIGIT,
+    PASSWORD_REQUIRES_LOWERCASE,
+    PASSWORD_REQUIRES_UPPERCASE,
+    PASSWORD_REQUIRES_CHARACTER,
+    PASSWORD_IS_SHORT
+}
